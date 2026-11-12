@@ -72,3 +72,8 @@ class Solution:
                     dfs(r,c)
                     countIslands+=1
         return countIslands 
+    
+# Some points to remember about using DFS : 
+# 1. Python has a recursion depth limit 
+# 2. BFS does not improve the Big O complexity, it changes how the traversal is performed and avoids recursion-depth issues.
+

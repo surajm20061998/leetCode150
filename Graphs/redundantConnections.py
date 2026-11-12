@@ -28,4 +28,33 @@ class Solution:
             if not union(n1,n2):
                 return [n1,n2]
 
+
+# Came across this question again
+class Solution:
+    def findRedundantConnection(self, edges: List[List[int]]) -> List[int]:
+        N = len(edges)
+        parent = [i for i in range(N+1)]
+        rank = [1]*(N+1)
+
+        def find(x):
+            if parent[x]!=x:
+                parent[x] = find(parent[x])
+            return parent[x]
+
+        def union(x,y):
+            parentX, parentY = find(x), find(y)
+            if parentX == parentY:
+                return False
+
+            if rank[parentX] < rank[parentY]:
+                parent[parentX] = parentY
+                rank[parentY] += rank[parentX]
+            else:
+                parent[parentY] = parentX
+                rank[parentX] += rank[parentY]
+            return True
+
+        for u,v in edges:
+            if not union(u,v):
+                return [u,v]      
         

@@ -28,3 +28,25 @@ class Solution:
             # if condition is not met then traverse to the right subtrees
             curr = curr.right
         
+# another way to do it
+# Just do an inorder traversal
+# record the results and in the end get the (k-1)th element
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+
+class Solution:
+    def kthSmallest(self, root: Optional[TreeNode], k: int) -> int:
+        res = []
+
+        def dfs(root):
+            if not root:
+                return 
+            dfs(root.left)
+            res.append(root.val)
+            dfs(root.right)
+        dfs(root)
+        return res[k-1]
