@@ -21,5 +21,13 @@ class Solution:
             if q and q[0][1] == time: # if q.popleft() item has the processTime equal to current time then pust into the maxHeap else idle condition
                 heapq.heappush(maxHeap, q.popleft()[0])
         return time
+    
+    
+########## Another way to do it
+def minimum_intervals(tasks: list[str], cooldown: int) -> int:
+    freq = Counter(tasks)
+    maxFreq = max(freq.values())
+    maxCount = sum(1 for count in freq.values() if count == maxFreq)
+    return max(len(tasks), (maxFreq-1)*(cooldown+1)+maxCount)
 
         
